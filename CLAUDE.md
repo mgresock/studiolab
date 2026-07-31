@@ -627,6 +627,22 @@ table. **Verified before the fix: anon got 4 rows from `questions` and 5 from th
 No DDL path exists from here: PostgREST cannot run DDL and the secret key is not the
 database password.
 
+### Git (2026-07-31)
+
+**`C:\STUDIOLAB` is now a git repo** → `https://github.com/mgresock/studiolab` (**PUBLIC**),
+branch `main`. 93 files.
+
+- `studiolab/` had its own `.git` from create-next-app (1 scaffold commit, no remote).
+  Removed so the whole tree is one repo; the old `.git` is backed up in the session
+  scratchpad as `studiolab-scaffold-git-backup`.
+- **Root `.gitignore` excludes `.claude/`. Do not un-ignore it.**
+  `.claude/settings.local.json` records approved shell commands *verbatim*, and six of
+  those entries have the Supabase **secret key inlined as a curl header**. That file
+  would publish a full RLS-bypassing credential to a public repo.
+- `studiolab/.gitignore` matched `.env*` with no exception, which silently hid the new
+  `.env.example`. Added `!.env.example`.
+- Verified post-push: no `.claude/`, no `.env.local`, no `node_modules` on the remote.
+
 ### NEXT STEPS (as of 2026-07-30)
 
 **Blocking, user must do — SQL Editor:**
