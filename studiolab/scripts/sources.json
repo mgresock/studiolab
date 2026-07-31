@@ -1,0 +1,37 @@
+{
+  "note": "Public PDFs published on studiolab.world. Read-only fetch for local prototype ingest.",
+  "baseUploads": "https://studiolab.world/wp-content/uploads",
+  "documents": [
+    { "n": null, "series": "AIR", "path": "2026/03/McKenzie-AIR-I-Holy-Ghost-to-Pharmakon5.pdf", "title": "From Holy Ghost to Pharmakon", "collection": "Artificial Intelligence Reports", "vol": "I", "year": 2026 },
+    { "n": null, "series": "AIR", "path": "2026/03/McKenzie-AIR-II-Quixotics-to-Angelology5.pdf", "title": "From Quixotics to Angelology", "collection": "Artificial Intelligence Reports", "vol": "II", "year": 2026 },
+
+    { "n": 0,  "series": "SDX",   "path": "2025/12/0-SDX_Non-Design-at-Scale2.pdf", "title": "Non-Design at Scale", "collection": "Spiritual Design Exercises", "year": 2025 },
+    { "n": 1,  "series": "AI-UX", "path": "2025/12/1-AI-UX-SDX_Glas-L.pdf", "title": "Making Cures with +L", "collection": "AI UX Konsults", "year": 2025 },
+    { "n": 2,  "series": "AI-UX", "path": "2025/12/2-AI-UX-Ellectric-Sheep2.pdf", "title": "Ellectric Sheep", "collection": "AI UX Konsults", "year": 2025 },
+    { "n": 3,  "series": "AI-UX", "path": "2025/12/3-AI-UX-Seeker_Sage-3.pdf", "title": "Sage + Seeker", "collection": "AI UX Konsults", "year": 2025 },
+    { "n": 4,  "series": "AI-UX", "path": "2026/01/4-AI-UX-Extro_Anthro_4_Horsemen5-1.pdf", "title": "Extro / Anthro: Four Horsemen", "collection": "AI UX Konsults", "year": 2026 },
+    { "n": 5,  "series": "AI-UX", "path": "2025/12/5-AI-UX-Anti-Doom-Scroller-1.pdf", "title": "Anti-Doom Scroller 1", "collection": "AI UX Konsults", "year": 2025 },
+    { "n": 6,  "series": "AI-UX", "path": "2025/12/6-AI-UX-Anti-Doom-Scroller-2.pdf", "title": "Anti-Doom Scroller 2", "collection": "AI UX Konsults", "year": 2025 },
+    { "n": 7,  "series": "AI-UX", "path": "2025/12/7-AI-UX-Anti-Doom-Scroller-3.pdf", "title": "Anti-Doom Scroller 3", "collection": "AI UX Konsults", "year": 2025 },
+    { "n": 8,  "series": "AI-UX", "path": "2025/12/8-AI-UX-Meta_Uncanny.pdf", "title": "Meta Uncanny", "collection": "AI UX Konsults", "year": 2025 },
+    { "n": 9,  "series": "AI-UX", "path": "2026/01/9-AI-UX-Laughing-Gas-Streets2.pdf", "title": "Laughing Gas Streets", "collection": "AI UX Konsults", "year": 2026 },
+    { "n": 10, "series": "AI-UX", "path": "2025/12/10-AI-UX-Philos_101_2_3_4.pdf", "title": "Philos 101/2/3/4", "collection": "AI UX Konsults", "year": 2025 },
+    { "n": 11, "series": "AI-UX", "path": "2025/12/11-AI-UX-MetaTAFs-and-World-Souls.pdf", "title": "MetaTAFs and World Souls", "collection": "AI UX Konsults", "year": 2025 },
+    { "n": 12, "series": "AI-UX", "path": "2025/12/12-AI-UX-Quadrophenia3.pdf", "title": "Quadrophrenia", "collection": "AI UX Konsults", "year": 2025 },
+    { "n": 13, "series": "AI-UX", "path": "2025/12/13-AI-UX-Poesis-Starter-Kit2.pdf", "title": "Poesis Starter Kit", "collection": "AI UX Konsults", "year": 2025 },
+    { "n": 14, "series": "AI-UX", "path": "2025/12/14-Phenomenology-of-Mediums.pdf", "title": "Phenomenology of Mediums", "collection": "AI UX Konsults", "year": 2025 },
+    { "n": 15, "series": "AI-UX", "path": "2025/12/15-AI-UX-EsoTechno_Borges.pdf", "title": "EsoTechno / Borges", "collection": "AI UX Konsults", "year": 2025 },
+    { "n": 16, "series": "AI-UX", "path": "2025/12/16-AI-UX-Waiting-for-Hadot3.pdf", "title": "Waiting for Hadot", "collection": "AI UX Konsults", "year": 2025 },
+    { "n": 17, "series": "AI-UX", "path": "2025/12/17-AI-UX-Gestural-FabLab-JW7.pdf", "title": "Gestural FabLab", "collection": "AI UX Konsults", "year": 2025 },
+    { "n": 18, "series": "AI-UX", "path": "2026/01/18-AI-UX-D-Turing-Testing-AI.pdf", "title": "D-Turing Testing AI", "collection": "AI UX Konsults", "year": 2026 },
+    { "n": 19, "series": "AI-UX", "path": "2026/01/19-AI-UX-Cosmic-Donut-Holes.pdf", "title": "Cosmic Donut Holes", "collection": "AI UX Konsults", "year": 2026 },
+    { "n": 20, "series": "AI-UX", "path": "2026/01/20-AI-UX-Cancel-Culture-Wars2.pdf", "title": "Cancel Culture Wars", "collection": "AI UX Konsults", "year": 2026 },
+    { "n": 21, "series": "AI-UX", "path": "2026/01/21-AI-UX-Challenger-TAF.pdf", "title": "Challenger TAF", "collection": "AI UX Konsults", "year": 2026 },
+    { "n": 22, "series": "AI-UX", "path": "2026/01/22-AI-UX-Body-as-Site-Geist-8.pdf", "title": "Body as Site Geist", "collection": "AI UX Konsults", "year": 2026 },
+    { "n": 23, "series": "AI-UX", "path": "2026/01/23-AI-UX-More-Waiting-for-Hadot2.pdf", "title": "More Waiting for Hadot", "collection": "AI UX Konsults", "year": 2026 },
+    { "n": 24, "series": "AI-UX", "path": "2026/01/24-AI-UX-Polyethic-AIs3.pdf", "title": "Polyethic AIs", "collection": "AI UX Konsults", "year": 2026 },
+    { "n": 25, "series": "AI-UX", "path": "2026/01/25-AI-UX-L_IntegrDiff.pdf", "title": "+L: Integration & Difference", "collection": "AI UX Konsults", "year": 2026 },
+    { "n": 26, "series": "AI-UX", "path": "2026/01/26-AI-UX-5-Rides-of-MetaPlay.pdf", "title": "5 Rides of MetaPlay", "collection": "AI UX Konsults", "year": 2026 },
+    { "n": 27, "series": "AI-UX", "path": "2026/01/27-AI-UX-Genealogy-of-AI.pdf", "title": "Genealogy of AI", "collection": "AI UX Konsults", "year": 2026 }
+  ]
+}

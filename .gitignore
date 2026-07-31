@@ -1,0 +1,29 @@
+# Claude Code local state.
+#
+# EXCLUDED DELIBERATELY — do not un-ignore. settings.local.json records approved
+# shell commands verbatim, and several of those commands had the Supabase secret
+# key inlined as a curl header. It also carries 9 MB of third-party skills that
+# are not this project's code.
+.claude/
+
+# dependencies
+node_modules/
+
+# next.js
+.next/
+out/
+build/
+
+# env — never commit. The publishable key is public by design, but .env.local
+# also holds SUPABASE_SECRET_KEY, which bypasses row-level security completely.
+.env
+.env.*
+!.env.example
+
+# caches
+.cache/
+*.tsbuildinfo
+
+# os
+.DS_Store
+Thumbs.db

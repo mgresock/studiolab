@@ -1,0 +1,405 @@
+@import "tailwindcss";
+
+/*
+  StudioLab design tokens.
+  Type: Crimson Pro (display/headings) + Atkinson Hyperlegible (body/UI), loaded via
+  next/font in layout.tsx — self-hosted, so no render-blocking request to Google and
+  no layout shift. Atkinson is a legibility typeface from the Braille Institute.
+*/
+
+/*
+  Palette pulled from the live studiolab.world (Hestia Pro theme customizer):
+    --wp--preset--color--accent      #ea290b   vermillion — the brand colour
+    --wp--preset--color--secondary   #0a0002   warm near-black
+    --wp--preset--color--body-color  #0f0f0f
+    header-gradient #a81d84 · navbar-hover #43f939 · background #3eabf9
+
+  Contrast note: #ea290b on white is 4.38:1 — under the 4.5:1 AA floor for body
+  text. So it is used for fills and large display only; --brand-text (#c81f06,
+  5.7:1) carries small text and links. The vivid secondaries are likewise
+  darkened for text use and kept at full chroma for fills.
+*/
+:root {
+  /* Not pure white. A warm off-white tinted toward the site's #0a0002 keeps
+     glass surfaces legible — translucency over #fff has nothing to catch. */
+  --bg:            #faf8f6;
+  --bg-elevated:   #ffffff;
+  --bg-sunken:     #f0ece7;
+  --fg:            #0f0f0f;
+  --fg-muted:      #4a4644;
+  --fg-subtle:     #6e6864;
+
+  --primary:       #0a0002;
+  --primary-hover: #2a2022;
+  --on-primary:    #ffffff;
+  --secondary:     #a81d84;
+  --accent:        #ea290b;
+  --accent-text:   #c81f06;
+  --accent-soft:   #fdefe9;
+
+  --viv-green:     #157f28;
+  --viv-blue:      #0b6fb5;
+  --viv-magenta:   #a81d84;
+
+  --border:        #e2ddd8;
+  --border-strong: #c4bcb4;
+  --destructive:   #cf2e2e;
+  --success:       #157f28;
+  --ring:          #ea290b;
+
+  --radius:        6px;
+  --radius-lg:     10px;
+  --radius-xl:     16px;
+
+  /* ── Materials ──────────────────────────────────────────────────────────
+     Translucent layers. Weight encodes hierarchy: thin = small interactive
+     chips, regular = chrome, thick = large floating surfaces. Bigger surfaces
+     read as thicker — stronger blur and a deeper shadow.
+     Never stack one translucent surface directly on another. */
+  --glass-thin:    rgba(255, 255, 255, 0.55);
+  --glass-regular: rgba(255, 255, 255, 0.72);
+  --glass-thick:   rgba(255, 255, 255, 0.86);
+  --glass-edge:    rgba(255, 255, 255, 0.75);   /* bright top edge: light catching the material */
+  --glass-hairline: rgba(15, 15, 15, 0.08);
+
+  --blur-thin:     blur(8px)  saturate(160%);
+  --blur-regular:  blur(18px) saturate(180%);
+  --blur-thick:    blur(32px) saturate(190%);
+
+  /* Layered shadows — one tight contact shadow, one soft ambient. */
+  --shadow-sm:  0 1px 2px rgba(10, 0, 2, 0.05), 0 1px 1px rgba(10, 0, 2, 0.04);
+  --shadow-md:  0 2px 4px rgba(10, 0, 2, 0.05), 0 6px 16px -4px rgba(10, 0, 2, 0.10);
+  --shadow-lg:  0 4px 8px rgba(10, 0, 2, 0.06), 0 16px 40px -8px rgba(10, 0, 2, 0.16);
+  --shadow-xl:  0 8px 16px rgba(10, 0, 2, 0.08), 0 32px 64px -12px rgba(10, 0, 2, 0.24);
+
+  /* Built-in CSS easings are too weak to read as intentional. */
+  --ease-out:      cubic-bezier(0.23, 1, 0.32, 1);      /* entering / exiting */
+  --ease-in-out:   cubic-bezier(0.77, 0, 0.175, 1);     /* on-screen movement */
+  --ease-drawer:   cubic-bezier(0.32, 0.72, 0, 1);      /* iOS-like drawer */
+  --ease:          var(--ease-out);
+  --dur:           160ms;
+}
+
+/* Dark mode builds on the site's own #0a0002 rather than a generic slate. */
+:root.dark {
+  --bg:            #0a0002;
+  --bg-elevated:   #16100f;
+  --bg-sunken:     #050000;
+  --fg:            #f2ede9;
+  --fg-muted:      #b3a8a2;
+  --fg-subtle:     #8f847e;
+
+  --primary:       #f5f0ec;
+  --primary-hover: #ffffff;
+  --on-primary:    #0a0002;
+  --secondary:     #e563c0;
+  --accent:        #ff5c33;
+  --accent-text:   #ff7a57;
+  --accent-soft:   #2b1009;
+
+  --viv-green:     #43f939;
+  --viv-blue:      #3eabf9;
+  --viv-magenta:   #e563c0;
+
+  --border:        #2e2422;
+  --border-strong: #4a3a36;
+  --destructive:   #ff6b6b;
+  --success:       #43f939;
+  --ring:          #ff5c33;
+
+  /* Dark materials are tinted from the site's own #0a0002, not neutral black. */
+  --glass-thin:    rgba(22, 16, 15, 0.55);
+  --glass-regular: rgba(22, 16, 15, 0.72);
+  --glass-thick:   rgba(18, 12, 11, 0.86);
+  --glass-edge:    rgba(255, 255, 255, 0.10);
+  --glass-hairline: rgba(255, 255, 255, 0.06);
+
+  --shadow-sm:  0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md:  0 2px 4px rgba(0, 0, 0, 0.4), 0 6px 16px -4px rgba(0, 0, 0, 0.5);
+  --shadow-lg:  0 4px 8px rgba(0, 0, 0, 0.45), 0 16px 40px -8px rgba(0, 0, 0, 0.6);
+  --shadow-xl:  0 8px 16px rgba(0, 0, 0, 0.5), 0 32px 64px -12px rgba(0, 0, 0, 0.7);
+}
+
+@theme inline {
+  --color-bg:            var(--bg);
+  --color-bg-elevated:   var(--bg-elevated);
+  --color-bg-sunken:     var(--bg-sunken);
+  --color-fg:            var(--fg);
+  --color-fg-muted:      var(--fg-muted);
+  --color-fg-subtle:     var(--fg-subtle);
+  --color-primary:       var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-on-primary:    var(--on-primary);
+  --color-secondary:     var(--secondary);
+  --color-accent:        var(--accent);
+  --color-accent-text:   var(--accent-text);
+  --color-accent-soft:   var(--accent-soft);
+  --color-viv-green:     var(--viv-green);
+  --color-viv-blue:      var(--viv-blue);
+  --color-viv-magenta:   var(--viv-magenta);
+  --color-border:        var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-destructive:   var(--destructive);
+  --color-success:       var(--success);
+  --color-ring:          var(--ring);
+
+  /* Roboto Slab is the live site's heading face (Hestia Pro). Atkinson
+     Hyperlegible stays for body — same grotesque genre as the site's Roboto,
+     but designed for legibility. */
+  --font-display: var(--font-slab), 'Roboto Slab', ui-serif, Georgia, serif;
+  --font-sans:    var(--font-atkinson), ui-sans-serif, system-ui, sans-serif;
+  --font-mono:    var(--font-jetbrains), ui-monospace, monospace;
+
+  --radius-card: var(--radius-lg);
+}
+
+* { border-color: var(--border); }
+
+html { color-scheme: light; }
+html.dark { color-scheme: dark; }
+
+/*
+  Ambient depth. Two very low-opacity radial washes (vermillion, magenta) give
+  glass surfaces something to refract instead of flat white. Fixed attachment so
+  they read as light in the room, not as page content that scrolls.
+*/
+body {
+  background:
+    radial-gradient(1200px 800px at 12% -8%,  color-mix(in oklab, var(--accent) 9%, transparent), transparent 60%),
+    radial-gradient(1000px 700px at 105% 8%,  color-mix(in oklab, var(--viv-magenta) 7%, transparent), transparent 62%),
+    var(--bg);
+  background-attachment: fixed;
+  color: var(--fg);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+:root.dark body {
+  background:
+    radial-gradient(1200px 800px at 12% -8%,  color-mix(in oklab, var(--accent) 14%, transparent), transparent 60%),
+    radial-gradient(1000px 700px at 105% 8%,  color-mix(in oklab, var(--viv-magenta) 12%, transparent), transparent 62%),
+    var(--bg);
+}
+
+/*
+  Pressable. Instant feedback on press is what makes an interface feel like it's
+  listening — 140ms, ease-out, subtle scale (never below 0.95).
+*/
+.press {
+  transition: transform 140ms var(--ease-out), background-color 140ms var(--ease-out),
+              border-color 140ms var(--ease-out), box-shadow 200ms var(--ease-out);
+}
+.press:active { transform: scale(0.97); }
+
+/* Lift on hover — pairs with the layered shadows for a sense of elevation. */
+.lift { transition: transform 200ms var(--ease-out), box-shadow 200ms var(--ease-out), border-color 200ms var(--ease-out); }
+.lift:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+.lift:active { transform: translateY(0) scale(0.995); }
+
+/*
+  Tracking is size-specific — a single letter-spacing value is wrong somewhere.
+  Large display type reads too loose as it grows, so it tightens; small text
+  gets a slight positive bump for legibility. Leading tracks size inversely.
+*/
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-optical-sizing: auto;
+  text-wrap: balance;
+}
+h1 { line-height: 1.05; letter-spacing: -0.028em; }
+h2 { line-height: 1.12; letter-spacing: -0.02em; }
+h3 { line-height: 1.2;  letter-spacing: -0.012em; }
+h4 { line-height: 1.3;  letter-spacing: -0.006em; }
+
+/* Visible focus for keyboard users only — never remove the ring outright. */
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+:focus:not(:focus-visible) { outline: none; }
+
+::selection { background: var(--accent); color: #fff; }
+
+/* ── Materials ──────────────────────────────────────────────────────────────
+   Three weights. Content scrolls *under* these, rather than being pushed by an
+   opaque strip. `-webkit-backdrop-filter` is required for Safari. */
+
+.glass-thin,
+.glass,
+.glass-thick {
+  position: relative;
+  /* Painting the blur on its own layer avoids repainting the whole subtree. */
+  will-change: backdrop-filter;
+}
+
+.glass-thin {
+  background: var(--glass-thin);
+  -webkit-backdrop-filter: var(--blur-thin);
+  backdrop-filter: var(--blur-thin);
+  border: 1px solid var(--glass-hairline);
+}
+
+.glass {
+  background: var(--glass-regular);
+  -webkit-backdrop-filter: var(--blur-regular);
+  backdrop-filter: var(--blur-regular);
+  border: 1px solid var(--glass-hairline);
+  box-shadow: var(--shadow-md);
+}
+
+/* Large floating surfaces read as thicker: stronger blur, deeper shadow. */
+.glass-thick {
+  background: var(--glass-thick);
+  -webkit-backdrop-filter: var(--blur-thick);
+  backdrop-filter: var(--blur-thick);
+  border: 1px solid var(--glass-hairline);
+  box-shadow: var(--shadow-xl);
+}
+
+/* A bright top edge reads as light catching the lip of the material. */
+.glass-edge { border-top: 1px solid var(--glass-edge); }
+
+/*
+  Scroll edge effect. A soft gradient where content meets floating chrome,
+  instead of a hard 1px divider — only where floating UI actually overlaps.
+*/
+.scroll-edge::after {
+  content: '';
+  position: absolute;
+  left: 0; right: 0; top: 100%;
+  height: 18px;
+  pointer-events: none;
+  background: linear-gradient(to bottom, var(--glass-hairline), transparent);
+}
+
+/* Vibrancy: over translucent surfaces, flat grey text loses legibility.
+   Slightly heavier weight and a small tracking bump instead. */
+.on-glass { font-weight: 700; letter-spacing: 0.005em; color: var(--fg); }
+
+/*
+  Materialize: glass should arrive as a material, not fade in like paint —
+  blur radius and scale animate together.
+*/
+@keyframes materialize {
+  from { opacity: 0; transform: scale(0.97) translateY(-6px); backdrop-filter: blur(0px); }
+  to   { opacity: 1; transform: none; backdrop-filter: var(--blur-thick); }
+}
+.animate-materialize { animation: materialize 220ms var(--ease-out) both; }
+
+/* Transparency is decorative; when the user opts out, go solid and keep contrast. */
+@media (prefers-reduced-transparency: reduce) {
+  .glass-thin, .glass, .glass-thick {
+    background: var(--bg-elevated);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    border-color: var(--border-strong);
+  }
+  .animate-materialize { animation: fade-up 200ms var(--ease-out) both; }
+}
+
+@media (prefers-contrast: more) {
+  .glass-thin, .glass, .glass-thick {
+    background: var(--bg-elevated);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    border-color: var(--fg);
+  }
+}
+
+/* Small-caps metadata label used across the archive/library UIs. */
+/* Small text takes positive tracking — the inverse of the display rule above. */
+.eyebrow {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--fg-subtle);
+}
+
+.prose-reader p { margin-bottom: 1rem; }
+.prose-reader mark {
+  background: var(--accent-soft);
+  color: inherit;
+  border-bottom: 2px solid var(--accent);
+  padding: 0 1px;
+}
+
+/* Nothing in the real world appears from nothing — pair opacity with movement. */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: none; }
+}
+.animate-fade-up { animation: fade-up 420ms var(--ease-out) both; }
+
+@keyframes pop-in {
+  from { opacity: 0; transform: scale(0.96) translateY(-4px); }
+  to   { opacity: 1; transform: none; }
+}
+.animate-pop-in { animation: pop-in 180ms var(--ease-out) both; }
+
+/*
+  Staggered entrance for card grids. Capped at 8 so a long list never leaves the
+  last item waiting — beyond that the delay reads as lag, not choreography.
+*/
+.stagger > * { animation: fade-up 380ms var(--ease-out) both; }
+.stagger > *:nth-child(1) { animation-delay: 0ms; }
+.stagger > *:nth-child(2) { animation-delay: 40ms; }
+.stagger > *:nth-child(3) { animation-delay: 80ms; }
+.stagger > *:nth-child(4) { animation-delay: 120ms; }
+.stagger > *:nth-child(5) { animation-delay: 160ms; }
+.stagger > *:nth-child(6) { animation-delay: 200ms; }
+.stagger > *:nth-child(7) { animation-delay: 240ms; }
+.stagger > *:nth-child(n+8) { animation-delay: 280ms; }
+
+/* Drawer items enter from the edge they're anchored to — spatial consistency. */
+@keyframes slide-in-left {
+  from { opacity: 0; transform: translateX(-10px); }
+  to   { opacity: 1; transform: none; }
+}
+.stagger-x > * { animation: slide-in-left 300ms var(--ease-out) both; }
+.stagger-x > *:nth-child(1) { animation-delay: 0ms; }
+.stagger-x > *:nth-child(2) { animation-delay: 30ms; }
+.stagger-x > *:nth-child(3) { animation-delay: 60ms; }
+.stagger-x > *:nth-child(4) { animation-delay: 90ms; }
+.stagger-x > *:nth-child(5) { animation-delay: 120ms; }
+.stagger-x > *:nth-child(n+6) { animation-delay: 150ms; }
+
+/* Sheen that sweeps a glass surface on hover — reads as light moving across it. */
+.sheen { position: relative; overflow: hidden; }
+.sheen::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(105deg, transparent 40%,
+              color-mix(in oklab, var(--accent) 14%, transparent) 50%, transparent 60%);
+  transform: translateX(-120%);
+  transition: transform 620ms var(--ease-out);
+}
+.sheen:hover::before { transform: translateX(120%); }
+@media (prefers-reduced-motion: reduce) { .sheen::before { display: none; } }
+
+/* Underline that grows from the left rather than fading in. */
+.link-underline {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  background-size: 0% 1px;
+  transition: background-size 260ms var(--ease-out);
+}
+.link-underline:hover { background-size: 100% 1px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+* { scrollbar-width: thin; scrollbar-color: var(--border-strong) transparent; }
