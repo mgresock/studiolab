@@ -643,6 +643,46 @@ branch `main`. 93 files.
   `.env.example`. Added `!.env.example`.
 - Verified post-push: no `.claude/`, no `.env.local`, no `node_modules` on the remote.
 
+### Vercel deployment (2026-08-01) — LIVE
+
+**https://studiolab-beta.vercel.app** — project `studiolab`, team `forage-project`,
+deploying `main` from `mgresock/studiolab`.
+
+Four separate problems, each masking the next. All fixed:
+
+1. **Root Directory.** The Next app is in `studiolab/`, not the repo root. Vercel's
+   default found no `package.json`, detected no framework, and produced a **2-second
+   "Ready"** deployment serving nothing → `X-Vercel-Error: NOT_FOUND` on every path.
+   Fix: Settings → Build and Deployment → Root Directory = `studiolab`. A real build
+   takes ~35s; **a 2s build means nothing was built.**
+2. **Domain aliasing.** `studiolab-beta.vercel.app` sat on the old empty deployment
+   while the good build was reachable only at the team/branch aliases.
+3. **⚠️ `NEXT_PUBLIC_*` marked "Sensitive" in Vercel.** This is the one that cost
+   hours. Vercel's Sensitive flag means "never expose this value"; `NEXT_PUBLIC_`
+   means "inline it into the browser bundle at build time". Directly contradictory —
+   Vercel withholds the value, the build bakes in `undefined`, and **every page
+   renders its empty state with a clean HTTP 200.** Fix: delete and re-add both
+   variables with Sensitive **unchecked**, scoped to Production, then redeploy with
+   the build cache **off**. Never mark a `NEXT_PUBLIC_` variable Sensitive.
+4. **Chrome-local cert state.** "Your connection is not private" in Chrome while
+   Safari loaded the same URL fine on the same network — Chrome had pinned bad
+   security state for the hostname from the hours it spent misconfigured. Fix:
+   `chrome://net-internals/#hsts` → Delete domain security policies. Not a network,
+   Cornell, or certificate problem; the cert is the same `*.vercel.app` wildcard that
+   every other Vercel app on that machine already trusts.
+
+**Diagnostic that settled #3:** `NEXT_PUBLIC_*` values are inlined into the client
+bundle, so grepping the deployed JS for the Supabase URL proves whether the build
+received them. Absent from the bundle = absent from the build.
+
+**Guard added** (`src/lib/supabase/server.ts`): missing env vars now **fail the build**
+with the exact remediation text instead of silently producing an empty site. Verified
+by building a clean clone with no `.env.local`. A misconfiguration that renders as
+working software is the worst possible failure mode.
+
+⚠️ `foragenutrition.vercel.app` (the user's other project) is on the **same wildcard
+certificate** — comparing the two proved the cert was never the variable.
+
 ### NEXT STEPS (as of 2026-07-30)
 
 **Blocking, user must do — SQL Editor:**
