@@ -7,12 +7,40 @@ import { cookies } from 'next/headers';
  *
  * Next.js 16: `cookies()` is async — synchronous access was removed entirely.
  */
+/**
+ * Fail loudly on a misconfigured deployment.
+ *
+ * These are NEXT_PUBLIC_ and therefore inlined at BUILD time, not read at
+ * runtime — a build that runs without them bakes in `undefined` permanently,
+ * and adding the variables afterwards does nothing until you rebuild.
+ *
+ * Without this guard the failure is silent: every query returns no rows, each
+ * page renders its empty state, and the site answers 200 while showing nothing.
+ * That cost a long debugging session on the first Vercel deploy. A missing
+ * config should break the build, not quietly produce an empty site.
+ */
+function required(name: string, value: string | undefined): string {
+  if (!value) {
+    throw new Error(
+      `${name} is not set. Add it in Vercel → Settings → Environment Variables ` +
+      `with the Production scope ticked, then redeploy WITHOUT the build cache ` +
+      `(NEXT_PUBLIC_* is inlined at build time).`
+    );
+  }
+  return value;
+}
+
+export const SUPABASE_URL = required(
+  'NEXT_PUBLIC_SUPABASE_URL', process.env.NEXT_PUBLIC_SUPABASE_URL);
+export const SUPABASE_KEY = required(
+  'NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY', process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY);
+
 export async function createClient() {
   const cookieStore = await cookies();
 
   return createServerClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!,
+    SUPABASE_URL,
+    SUPABASE_KEY,
     {
       cookies: {
         getAll() {
